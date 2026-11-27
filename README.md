@@ -55,9 +55,9 @@ Economic impact = carrying cost + ordering cost + lost gross margin. It excludes
 
 ## Validation and build
 
-Visit `http://127.0.0.1:8787/tests/` for numerical EOQ checks, stock conservation, demand reconciliation, causal input checks, cost reconciliation and boundary scenarios. This is a browser-run test page, not part of the presentation.
+Visit the [published model checks](https://rj151207.github.io/inventory-atelier/tests/) or `http://127.0.0.1:8787/tests/` for numerical EOQ checks, stock conservation, demand reconciliation, causal input checks, cost reconciliation and boundary scenarios. This is a browser-run test page, not part of the presentation.
 
-On macOS, run `python3 tests/run_checks.py` to execute the same numerical checks using the system JavaScriptCore engine. See `tests/verification.json` for recorded results. Browser visual validation was blocked in the agent session by local-port and file-preview restrictions; responsive and reduced-motion styles are implemented but not visually verified.
+On macOS, run `python3 tests/run_checks.py` to execute the same numerical checks using the system JavaScriptCore engine. See `tests/verification.json` for recorded results. The published site was checked in desktop and mobile-sized browser views. Network playback, isometric stock floor, the bear scenario note, product search, and policy comparison were exercised; no browser console errors were observed. The published numerical test page passes all 15 checks. Reduced-motion styles are implemented; the operating-system preference was not changed for this verification.
 
 Rebuild the standalone fallback after changing sources:
 

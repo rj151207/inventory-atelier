@@ -64,5 +64,5 @@ JSON.stringify(Object.fromEntries([
 ].map(([name,cfg])=>{const s=simulate(cfg);return [name,Object.fromEntries(['baseline','adaptive'].map(p=>{const r=s[p][60];return [p,{fillRate:r.fillRate,unfulfilled:r.totalLost,economicImpact:r.totalCost,averageCapital:s[p].slice(1).reduce((a,r)=>a+r.stockValue,0)/60}]}))]})));
 '''))
 print('\nScenario outcomes:\n'+json.dumps(scenario,indent=2))
-(ROOT/'tests/verification.json').write_text(json.dumps({'model_checks':report,'syntax_checks':'passed','scenario_outcomes':scenario,'browser_checks':'Not performed: local port binding and file URL preview restricted in agent session.'},indent=2))
+(ROOT/'tests/verification.json').write_text(json.dumps({'model_checks':report,'syntax_checks':'passed','scenario_outcomes':scenario,'browser_checks':'Not performed by this numerical-check script; see README for browser verification.'},indent=2))
 if passed != len(report):sys.exit(1)
