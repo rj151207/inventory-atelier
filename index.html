@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102238">
+  <meta name="description" content="Ralph Lauren Inventory Atelier — an independent hypothetical inventory concept with synthetic data, a warm cable-knit theme and interactive retail simulations.">
+  <title>Ralph Lauren — Inventory Atelier | Independent Concept</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' rx='12' fill='%23102238'/%3E%3Cpath d='M12 36 25 12 38 36M18 28h14' fill='none' stroke='%23e9d6af' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./heritage.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to simulation</a>
+  <header class="topbar">
+    <a class="brand" href="#network" aria-label="Ralph Lauren inventory concept home"><span class="brand-mark">RL</span><span>RALPH LAUREN<small>INVENTORY ATELIER · INDEPENDENT CONCEPT</small></span></a>
+    <nav aria-label="Main navigation">
+      <button class="nav-link active" data-view="network">Live network</button>
+      <button class="nav-link" data-view="inventory">Inventory lens</button>
+      <button class="nav-link" data-view="lab">Decision lab</button>
+    </nav>
+    <div class="top-actions"><span class="sandbox"><i></i> SYNTHETIC DATA</span><button id="tour" class="button dark small">A guided look <span>↗</span></button></div>
+  </header>
+  <main id="main">
+    <section class="heading-row">
+      <div class="hero-copy"><p class="eyebrow" id="eyebrow">RALPH LAUREN / AN INVENTORY CONCEPT</p><h1 id="page-title">Every collection, <em>in good order.</em></h1><p class="intro" id="intro">A hypothetical stockroom, thoughtfully connected. Six stores. One considered view.</p><div class="hero-provenance"><span>ASIA PACIFIC</span><i></i><span>12 PRODUCTS · 60 SIMULATED DAYS</span><button class="icon-button" id="about" aria-label="About the model">ⓘ</button></div></div>
+      <button class="heritage-companion" id="bear-guide" aria-label="Open the stockroom bear’s scenario note"><span class="bear-note"><span class="eyebrow">A NOTE FROM THE STOCKROOM</span><q id="bear-caption">A little foresight goes a long way.</q><small>YOUR SCENARIO, CONSIDERED ↗</small></span><img src="./assets/stockroom-bear.png" alt="An original teddy bear in an ivory cable-knit sweater, holding a navy inventory ledger" width="1024" height="1536"></button>
+    </section>
+    <section class="metrics" aria-label="Network metrics">
+      <article class="metric"><div class="metric-label">UNITS ON HAND <span>▥</span></div><div class="metric-value" id="metric-stock">—</div><div class="metric-note" id="stock-note">Across six retail locations</div><div class="mini-bars" id="stock-spark" aria-hidden="true"></div></article>
+      <article class="metric"><div class="metric-label">DEMAND FULFILLED <span>↗</span></div><div class="metric-value" id="metric-fill">—</div><div class="metric-note" id="fill-note">Cumulative unit fill rate</div><div class="mini-track"><i id="fill-track"></i></div></article>
+      <article class="metric"><div class="metric-label">INVENTORY AT COST <span>◈</span></div><div class="metric-value" id="metric-value">—</div><div class="metric-note">HKD · current stock, acquisition cost</div><svg class="spark" id="value-spark" viewBox="0 0 180 25" aria-hidden="true"></svg></article>
+      <article class="metric accent-metric"><div class="metric-label">UNITS IN TRANSIT <span>⇢</span></div><div class="metric-value" id="metric-inbound">—</div><div class="metric-note" id="inbound-note">Open replenishment orders</div><div class="transit-dots" aria-hidden="true">··························· →</div></article>
+    </section>
+
+    <section id="view-network" class="view">
+      <div class="network-layout">
+        <article class="network-panel">
+          <div class="panel-head dark-head"><div><span class="section-number">01 /</span><h2>The network, in motion</h2></div><div class="map-switch" aria-label="Visualisation mode"><button id="mode-network" class="selected">Network</button><button id="mode-floor">Stock floor ◇</button></div><div class="live-label"><i></i><span id="network-status">SIMULATION RUNNING</span></div></div>
+          <div class="network-stage" id="network-stage"><svg id="network-svg" viewBox="0 0 1200 560" role="img" aria-label="Schematic Asia Pacific distribution network. Two suppliers, one routing hub and six stores. Select a store below to inspect it."></svg><svg id="floor-svg" viewBox="0 0 1200 560" role="img" aria-label="Isometric visualisation of the stock at each product and store, on one virtual floor. Select a column for product details."></svg><div class="map-tag" id="map-tag">SCHEMATIC NETWORK <span>Route animation is illustrative</span></div><div class="map-weather" id="map-weather"><span>↗</span><div>Demand pulse<small>Campaign starts on day 12</small></div></div></div>
+          <div class="map-footer"><div class="map-legend"><span><i class="legend-dot healthy"></i> Healthy cover</span><span><i class="legend-dot watch"></i> Below lead time</span><span><i class="legend-dot critical"></i> Stockout</span></div><span class="map-hint">Select a store to inspect ↗</span></div>
+          <div class="timeline"><button id="play" class="play-button" aria-label="Pause simulation">Ⅱ</button><div class="day-label"><span>SIMULATION DAY</span><strong id="day-number">24 <small>/ 60</small></strong></div><div class="scrubber"><div class="timeline-labels"><span>DAY 01</span><span class="event-mark">CAMPAIGN ↑</span><span class="event-mark">SUPPLY SHOCK ⌁</span><span>DAY 60</span></div><input id="timeline" aria-label="Simulation day" type="range" min="0" max="60" value="24"></div><button id="speed" class="speed-button" aria-label="Change playback speed">1×</button><button id="restart" class="icon-button" aria-label="Restart timeline">↺</button></div><div class="replay-caption"><span class="stitch-line"></span> A day in the stockroom, every second at 1×. Pause to look a little closer. <span class="stitch-line"></span></div>
+        </article>
+        <aside class="control-panel">
+          <div class="control-heading"><span class="eyebrow">THE PLANNING DESK</span><h2>A little foresight.<br><em>A better balance.</em></h2><p>Consider the conditions. See how the collection finds its way.</p></div>
+          <fieldset class="policy-field"><legend>REPLENISHMENT POLICY</legend><div class="segmented"><button data-policy="baseline">Weekly review</button><button data-policy="adaptive" class="selected">Adaptive EOQ <span>✦</span></button></div></fieldset>
+          <label class="slider-label" for="uplift"><span>Campaign demand uplift</span><strong id="uplift-value">+45%</strong></label><input id="uplift" type="range" min="0" max="150" step="5" value="45"><div class="range-captions"><span>No campaign</span><span>+150%</span></div>
+          <label class="slider-label" for="delay"><span>Supplier delay</span><strong id="delay-value">+7 days</strong></label><input id="delay" type="range" min="0" max="21" value="7"><div class="range-captions"><span>On schedule</span><span>+21 days</span></div>
+          <label class="slider-label" for="service"><span>Safety-stock target</span><strong id="service-value">95%</strong></label><select id="service" aria-label="Safety-stock target"><option value="85">85% · Lean inventory</option><option value="90">90% · Cost conscious</option><option value="95" selected>95% · Balanced protection</option><option value="97">97% · Higher protection</option><option value="99">99% · Maximum buffer</option></select>
+          <p class="control-footnote">Planning target, not a guaranteed fill rate. Applies to adaptive policy.</p>
+          <div class="preset-label">A FEW POSSIBLE SEASONS</div><div class="presets"><button data-preset="calm">A steady season</button><button data-preset="viral" class="active">Campaign rush</button><button data-preset="storm">Winter disruption ↗</button></div>
+          <button id="compare" class="button dark compare-button">Compare both policies <span>→</span></button>
+        </aside>
+      </div>
+      <div class="lower-grid">
+        <article class="paper-panel trajectory-panel"><div class="panel-head"><div><span class="section-number">02 /</span><h2>The inventory trajectory</h2></div><div class="chart-key"><span><i class="line-key blue"></i>Adaptive EOQ</span><span><i class="line-key gray"></i>Weekly review</span></div></div><div id="trajectory" class="chart-wrap"></div><div class="chart-foot"><span>Identical demand and starting stock · units on hand</span><span>Drag the timeline to replay history</span></div></article>
+        <article class="paper-panel signals-panel"><div class="panel-head"><div><span class="section-number">03 /</span><h2>Signals worth your attention</h2></div><span class="tiny-badge" id="signal-count">LIVE</span></div><div id="signals"></div></article>
+      </div>
+      <section class="store-strip"><div class="store-strip-heading"><p class="eyebrow">SIX LOCATIONS. ONE CONNECTED VIEW.</p><h2>Every store tells a different story.</h2></div><div id="store-cards" class="store-cards"></div></section>
+    </section>
+
+    <section id="view-inventory" class="view" hidden>
+      <div class="inventory-top"><div class="paper-panel matrix-panel"><div class="panel-head"><div><span class="section-number">01 /</span><h2>Value meets variability</h2></div><button id="matrix-help" class="text-button">How to read this ↗</button></div><div id="matrix"></div></div><div class="paper-panel category-panel"><p class="eyebrow">WHERE CAPITAL SITS</p><h2>A closer look at the collection.</h2><p>Current inventory value at acquisition cost, by category.</p><div id="category-chart"></div></div></div>
+      <article class="paper-panel product-panel"><div class="panel-head product-header"><div><span class="section-number">02 /</span><h2>The product intelligence desk</h2></div><div class="table-controls"><input id="search" type="search" placeholder="Search products or SKU…" aria-label="Search products"><select id="category" aria-label="Filter category"><option value="all">All categories</option></select><button id="export" class="button outline small">Export CSV ↓</button></div></div><div class="table-scroll"><table><thead><tr><th>PRODUCT / SKU</th><th>SEGMENT</th><th><button id="sort-cover">DAYS OF COVER ↕</button></th><th>ON HAND</th><th>IN TRANSIT</th><th>INVENTORY VALUE</th><th>STATUS</th></tr></thead><tbody id="products"></tbody></table></div><p class="table-note">Cover = current units ÷ estimated daily requested demand. Segmentation uses synthetic expected sales value and specified demand variability. Select a product for its policy details.</p></article>
+    </section>
+
+    <section id="view-lab" class="view" hidden>
+      <article class="lab-banner"><div><p class="eyebrow">SAME WORLD. TWO DIFFERENT DECISIONS.</p><h2>What does a better<br><em>decision actually change?</em></h2><p>Both policies face the exact same requested demand, initial stock and dispatch-delay rules. The outcome is calculated, never scripted.</p></div><div class="lab-seal"><span>60</span>DAY EXPERIMENT<small>SEED 2026</small></div></article>
+      <div class="lab-toolbar"><span id="lab-scenario">Campaign +45% · supply delay +7 days · target 95%</span><button id="edit-scenario" class="button outline small">Edit conditions ↗</button></div>
+      <div id="comparison" class="comparison"></div>
+      <div class="lower-grid lab-charts"><article class="paper-panel"><div class="panel-head"><div><span class="section-number">01 /</span><h2>The service–inventory trade-off</h2></div></div><div id="tradeoff-chart"></div><p class="table-note">End-of-run cumulative fill rate versus average daily inventory investment. Higher protection can require more capital.</p></article><article class="paper-panel"><div class="panel-head"><div><span class="section-number">02 /</span><h2>Where the economic impact comes from</h2></div></div><div id="cost-chart"></div><p class="table-note">Modelled impact = carrying cost + per-lane order cost + lost gross margin. Excludes purchase cost, capacity constraints, transfers and markdowns.</p></article></div>
+      <article class="verdict" id="verdict"></article>
+    </section>
+    <footer><span><b>RALPH LAUREN / INVENTORY ATELIER</b><small>An independent concept by Rishabh Jain</small></span><span>Hypothetical demonstration · 100% synthetic data<br><small>Not affiliated with or endorsed by Ralph Lauren</small></span><button id="method" class="text-button">Model, assumptions & credits ↗</button></footer>
+  </main>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"><button id="close-dialog" class="dialog-close" aria-label="Close details">×</button><div id="dialog-body"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
